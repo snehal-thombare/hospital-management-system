@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🏥 Hospital Management System</h1>
+      <p class="tagline">Smart Patient Queue Management</p>
+    </header>
+
+    <main>
+      <section class="controls">
+        <form id="addForm" class="card form">
+          <h2>Add Patient</h2>
+
+          <div class="row">
+            <label>ID
+              <input type="text" id="patientId" placeholder="Auto or enter ID" />
+            </label>
+            <label>Name
+              <input type="text" id="patientName" placeholder="Full Name" required />
+            </label>
+            <label>Age
+              <input type="number" id="patientAge" placeholder="Age" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Priority
+              <select id="patientPriority">
+                <option value="1">High</option>
+                <option value="2">Medium</option>
+                <option value="3">Low</option>
+              </select>
+            </label>
+            <label class="stretch">Notes
+              <input type="text" id="patientNotes" placeholder="Notes (optional)" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Add</button>
+            <button class="btn" type="button" id="treatBtn">Treat Next</button>
+            <button class="btn warn" type="button" id="exitBtn">Exit</button>
+          </div>
+          <p id="formMsg" class="msg"></p>
+        </form>
+
+        <div class="card search">
+          <h2>Search Patient</h2>
+          <div class="row">
+            <label>By ID
+              <input type="text" id="searchId" placeholder="Enter ID" />
+            </label>
+            <label>By Name
+              <input type="text" id="searchName" placeholder="Enter name" />
+            </label>
+          </div>
+          <button id="clearSearch" class="btn">Clear Search</button>
+        </div>
+      </section>
+
+      <section class="queue card">
+        <h2>Current Queue <span id="queueCount" class="badge">0</span></h2>
+
+        <div class="table-wrap">
+          <table id="queueTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Priority</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <p id="emptyMsg" class="muted">No patients in queue.</p>
+      </section>
+    </main>
+
+    <footer>
+      <small>Created by Snehal — Clean, Simple, and Impressive</small>
+    </footer>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h3>Edit Patient</h3>
+      <form id="editForm">
+        <label>ID
+          <input type="text" id="editId" disabled />
+        </label>
+        <label>Name
+          <input type="text" id="editName" required />
+        </label>
+        <label>Age
+          <input type="number" id="editAge" required />
+        </label>
+        <label>Priority
+          <select id="editPriority">
+            <option value="1">High</option>
+            <option value="2">Medium</option>
+            <option value="3">Low</option>
+          </select>
+        </label>
+        <label>Notes
+          <input type="text" id="editNotes" />
+        </label>
+        <div class="actions">
+          <button class="btn primary" type="submit">Save</button>
+          <button class="btn" type="button" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
